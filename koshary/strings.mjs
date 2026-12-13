@@ -39,6 +39,7 @@ export const STRINGS = {
     ar: "إحنا مش بنبيع حلويات. جنبنا «حلواني النيل» وعندهم كنافة وبسبوسة، ومساعدنا يقدر يسأل مساعدهم إيه المتاح النهاردة ويقولك، وبعدها تكمّل الطلب من موقعهم.",
     en: "We do not sell sweets. Nile Sweets next door does, and our assistant can ask their assistant what is available today, then you finish the order on their site.",
   },
+  neighborLink: { ar: "حلواني النيل", en: "Nile Sweets" },
   askHeading: { ar: "اسأل كشري الحاج سيد", en: "Ask Koshary Hajj Sayed" },
   askBody: {
     ar: "اسأل عن المكونات والأسعار والمواعيد، أو خلّي المساعد يضيف للسلة ويعمل أوردر تجريبي. وكمان يقدر يسأل مساعد «حلواني النيل» إيه الحلويات المتاحة.",
