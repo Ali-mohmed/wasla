@@ -94,14 +94,14 @@ export const STRINGS = {
 /** Page titles and descriptions, which are not in the document as data-i18n. */
 const META = {
   ar: {
-    title: "كشري الحاج سيد — طلب أونلاين (تجريبي)",
+    title: "كشري الحاج سيد — طلب أونلاين",
     description:
       "موقع تجريبي لمطعم كشري في القاهرة، مبني على مواصفة الويب الوكيلي المفتوح. اطلب كشري، اسأل المساعد، أو خلّي مساعدك يسأل محل الحلويات اللي جنبنا.",
     toggleLabel: "Switch to English",
     toggleText: "EN",
   },
   en: {
-    title: "Koshary Hajj Sayed — order online (demo)",
+    title: "Koshary Hajj Sayed — order online",
     description:
       "A demo koshary shop in Cairo, built on the Open Agentic Web specification. Order koshary, ask the assistant, or let it ask the sweets shop next door.",
     toggleLabel: "التبديل للعربية",
