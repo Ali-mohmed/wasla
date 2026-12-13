@@ -1,0 +1,878 @@
+/* ==========================================================================
+   كشري الحاج سيد — stylesheet
+   Design tokens first, then layout, then components, then the assistant.
+   Everything is written with logical properties (margin-inline, inset-inline)
+   so the same file works in Arabic (rtl) and English (ltr).
+   ========================================================================== */
+
+:root {
+  /* Paper and ink */
+  --paper: #f6f1e7;
+  --surface: #fffcf5;
+  --surface-2: #fbf6ec;
+  --ink: #16120e;
+  --ink-soft: #5f574d;
+  --ink-faint: #8b8175;
+  --line: #e4dbc9;
+  --line-strong: #cfc3ad;
+
+  /* One interactive colour, and its readable partner */
+  --brand: #a63d2f;
+  --brand-dark: #8a2f23;
+  --on-brand: #fff8f2;
+
+  /* Effect colours: only ever mean read, write, irreversible */
+  --fx-read: #2e5f7a;
+  --fx-write: #8f6412;
+  --fx-irreversible: #9c241c;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(22, 18, 14, 0.05), 0 10px 28px -18px rgba(22, 18, 14, 0.35);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --step: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute must win over any layout rule below. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+/* Arabic must never be letter-spaced; it breaks the joins. */
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+}
+h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--brand-dark);
+  text-underline-offset: 3px;
+}
+
+.wrap {
+  width: min(1120px, 100% - 2 * 20px);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  z-index: 20;
+}
+.skip:focus {
+  inset-block-start: 8px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-head {
+  background: var(--surface);
+  border-block-end: 1px solid var(--line);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+.head-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  margin-inline-end: auto;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.05rem;
+}
+.brand-text small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.site-nav {
+  display: flex;
+  gap: 18px;
+  font-size: 0.95rem;
+}
+.site-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.lang-toggle {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.lang-toggle:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  padding-block: clamp(28px, 5vw, 56px) clamp(20px, 3vw, 32px);
+  max-width: 62ch;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+  margin-block-end: 10px;
+}
+html[dir="rtl"] .eyebrow {
+  letter-spacing: normal;
+}
+
+.lede {
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  color: var(--ink-soft);
+}
+
+.demo-note {
+  display: inline-block;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding-block-end: 12px;
+}
+
+.section-note {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-block-start: -6px;
+}
+
+/* ------------------------------------------------------------------ menu */
+
+.menu-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.dish {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.dish-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dish-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dish-price {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dish-desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.tags {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block-start: 2px;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.tag.allergen {
+  border-color: #e3c9b6;
+  color: #7a4a24;
+}
+
+.dish-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------------ cart */
+
+.cart-col {
+  position: sticky;
+  inset-block-start: 76px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.cart h2 {
+  font-size: 1.15rem;
+  margin-block-end: 10px;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.cart-lines {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.cart-line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: 8px;
+}
+
+.cart-line-name {
+  font-size: 0.95rem;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.qty button {
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.qty button:hover {
+  background: var(--line);
+}
+.qty span {
+  min-width: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.line-total {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.totals {
+  margin: 0 0 14px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.93rem;
+}
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.totals dt {
+  color: var(--ink-soft);
+}
+.totals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.totals .grand {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 6px;
+  font-weight: 700;
+}
+.totals .grand dt {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ forms */
+
+.order-form {
+  display: grid;
+  gap: 4px;
+}
+
+.order-form label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-block-start: 8px;
+}
+
+input[type="text"],
+input[type="tel"],
+select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  width: 100%;
+}
+
+input[hidden],
+label[hidden] {
+  display: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--brand);
+  outline: 2px solid color-mix(in srgb, var(--brand) 25%, transparent);
+  outline-offset: 1px;
+}
+
+.form-error {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: var(--fx-irreversible);
+}
+
+.btn-primary,
+.btn-ghost {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  margin-block-start: 12px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  width: 100%;
+}
+.btn-primary:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.btn-add {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--brand);
+  background: transparent;
+  color: var(--brand-dark);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.btn-add:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.receipt {
+  margin-block-start: 14px;
+  border: 1px solid #b9d3bf;
+  background: #f2f8f1;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.92rem;
+}
+.receipt h3 {
+  font-size: 1rem;
+  margin-block-end: 6px;
+}
+.receipt ul {
+  margin: 6px 0;
+  padding-inline-start: 18px;
+}
+
+/* ------------------------------------------------------------------ facts */
+
+.about,
+.neighbor,
+.assistant {
+  margin-block-start: 40px;
+  padding-block-start: 28px;
+  border-block-start: 1px solid var(--line);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.fact {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.fact h3 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin-block-end: 4px;
+}
+html[dir="rtl"] .fact h3 {
+  letter-spacing: normal;
+}
+.fact p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.fact ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+
+/* -------------------------------------------------------------- assistant */
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   White text sits on --ns-primary (visitor messages, Send, chat form and settings
+   buttons), so it is the dark brand, not the light one. */
+#agent-app {
+  --ns-font: var(--font);
+  --ns-bg: var(--surface);
+  --ns-fg: var(--ink);
+  --ns-primary: var(--brand);
+  --ns-accent: var(--brand-dark);
+  --ns-border: var(--line-strong);
+  --ns-panelbg: var(--surface);
+  --ns-msgbg: var(--surface-2);
+  --ns-muted: var(--ink-soft);
+}
+
+.assistant-note {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  max-width: 70ch;
+}
+
+#assistant-status {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.assistant-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-block: 12px;
+}
+
+.assistant-settings {
+  flex: 1 1 320px;
+}
+.assistant-settings > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  padding: 6px 0;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] {
+  height: 560px;
+}
+#agent-app .ns-chat {
+  background: var(--ns-bg);
+}
+
+/* Site-wide form rules must not reach the runtime's own controls. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] {
+  width: auto;
+}
+#agent-app .ns-header {
+  flex-wrap: wrap;
+}
+#agent-app .ns-settings-body label {
+  margin: 4px 0;
+  font-weight: 400;
+}
+#agent-app .ns-w-label {
+  font-family: inherit;
+}
+#agent-app .ns-widget label {
+  margin: 0;
+}
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle {
+  font-weight: 400;
+}
+#agent-app button {
+  margin: 0;
+}
+#agent-app .ns-w-choice {
+  color: var(--ns-fg);
+}
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover {
+  background: transparent;
+}
+#agent-app .ns-w-choice:disabled:hover {
+  background: var(--surface-2);
+}
+#agent-app .ns-consent {
+  background: #fff8e6;
+  border-color: #e0b978;
+}
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status {
+  display: none;
+}
+#agent-app .ns-msg {
+  overflow-wrap: break-word;
+}
+#agent-app .ns-consent-actions {
+  flex-wrap: wrap;
+}
+#agent-app .ns-consent-actions button {
+  white-space: nowrap;
+}
+
+/* An Arabic "how to start" card sits above the runtime's own settings panel, which is
+   English. It says what to press and why, without pretending the panel is Arabic. */
+.start-here {
+  display: grid;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-block: 14px 10px;
+  font-size: 0.93rem;
+}
+.start-here h3 {
+  font-size: 0.98rem;
+  margin: 0;
+}
+.start-here ol {
+  margin: 0;
+  padding-inline-start: 20px;
+  color: var(--ink-soft);
+}
+.start-here button {
+  justify-self: start;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+.start-here button:hover {
+  background: var(--brand-dark);
+}
+.start-here .english-note {
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+/* The consent card the runtime writes is English. The Arabic heading this site adds
+   above it is part of the kit (kit/consent-ar.mjs); keep its type small and quiet. */
+.ns-consent-ar {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a4a06;
+  margin-block-end: 2px;
+  direction: rtl;
+  text-align: right;
+}
+html[dir="ltr"] .ns-consent-ar {
+  display: none;
+}
+
+/* Confirmation dialog (this site's own, so it is fully Arabic and rtl). */
+.assistant-review {
+  max-width: 640px;
+  width: min(92%, 640px);
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  font: 16px/1.6 var(--font);
+  color: var(--ink);
+  background: var(--surface);
+  direction: rtl;
+  text-align: right;
+}
+html[dir="ltr"] .assistant-review {
+  direction: ltr;
+  text-align: left;
+}
+.assistant-review::backdrop {
+  background: rgba(22, 18, 14, 0.42);
+}
+.assistant-review h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+.assistant-review dl {
+  display: grid;
+  grid-template-columns: fit-content(40%) 1fr;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+.assistant-review dt {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.assistant-review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.assistant-review details {
+  margin: 12px 0;
+  font-size: 0.85rem;
+}
+.assistant-review summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.assistant-review pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  direction: ltr;
+  text-align: left;
+}
+.assistant-review button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 999px;
+  padding: 9px 18px;
+  margin-inline-end: 8px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  cursor: pointer;
+}
+.assistant-review .assistant-decline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+/* Effect badges: read / write / irreversible. Used in the assistant panels and the
+   dialog, never for decoration. */
+.fx {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.fx-read {
+  color: var(--fx-read);
+}
+.fx-write {
+  color: var(--fx-write);
+}
+.fx-irreversible {
+  color: var(--fx-irreversible);
+}
+
+/* ----------------------------------------------------------------- footer */
+
+.site-foot {
+  margin-block-start: 48px;
+  padding-block: 22px 34px;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.site-foot .fine {
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- mobile */
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .cart-col {
+    position: static;
+  }
+  .site-nav {
+    display: none;
+  }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] {
+    height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

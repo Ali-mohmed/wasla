@@ -1,0 +1,83 @@
+{
+  "brand": "Koshary Hajj Sayed",
+  "networks": [
+    {
+      "name": "koshary_en",
+      "front_man": "koshary_assistant",
+      "hocon": "./koshary_en.network.json",
+      "description": "Ask about ingredients, prices, opening hours and delivery, let the assistant fill your cart and place a demo order, or have it ask the sweets shop next door what it has today.",
+      "tags": [
+        "agentified-website",
+        "english-publication"
+      ],
+      "sample_queries": [
+        "What is in the koshary, and does it contain gluten?",
+        "Add a medium koshary and a lentil soup.",
+        "I want delivery. My name is Ahmed, my mobile is 01012345678, and the address is 5 El Mansour St, Sayeda Zeinah.",
+        "Do you take table bookings?",
+        "What sweets does Nile Sweets have today?",
+        "What are your hours on Friday?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://wasla-sweets.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the sweets shop next door may be contacted, and only after the visitor approves the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "koshary_en",
+    "front_man": "koshary_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#a63d2f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "koshary_en",
+        "front_man": "koshary_assistant",
+        "aliases": [
+          "koshary_en",
+          "koshary_assistant"
+        ],
+        "url": "koshary_en"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order"
+    ]
+  }
+}

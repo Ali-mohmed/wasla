@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sweets_en",
+      "front_man": "sweets_assistant",
+      "aliases": [
+        "sweets_en",
+        "sweets_assistant"
+      ],
+      "url": "sweets_en"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

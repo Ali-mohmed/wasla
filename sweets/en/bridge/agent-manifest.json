@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "sweets_en"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

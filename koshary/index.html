@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>كشري الحاج سيد — طلب أونلاين (تجريبي)</title>
+    <meta
+      name="description"
+      content="موقع تجريبي لمطعم كشري في القاهرة، مبني على مواصفة الويب الوكيلي المفتوح. اطلب كشري، اسأل المساعد، أو خلّي مساعدك يسأل محل الحلويات اللي جنبنا."
+    />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#menu" data-i18n="skip">تخطَّ إلى القائمة</a>
+
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">ك</span>
+          <span class="brand-text">
+            <strong data-i18n="brand">كشري الحاج سيد</strong>
+            <small data-i18n="brandSub">السيدة زينب، القاهرة</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="التنقل">
+          <a href="#menu" data-i18n="navMenu">القائمة</a>
+          <a href="#order" data-i18n="navOrder">طلبك</a>
+          <a href="#about" data-i18n="navAbout">عننا</a>
+          <a href="#assistant" data-i18n="navAsk">اسأل</a>
+        </nav>
+        <button
+          class="lang-toggle"
+          id="lang-toggle"
+          type="button"
+          aria-label="Switch to English"
+        >
+          <span aria-hidden="true">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow" data-i18n="heroEyebrow">من ١٩٧٤ على نفس النار</p>
+        <h1 data-i18n="heroTitle">كشري بالطريقة اللي تعرفها.</h1>
+        <p class="lede" data-i18n="heroLede">
+          عدس وارز ومكرونة وصلصة وبصل مقرمش. اطلب من الموقع، أو اسأل المساعد أي حاجة عن
+          المكونات والأسعار والمواعيد.
+        </p>
+        <p class="demo-note" role="note" data-i18n="demoNote">
+          موقع تجريبي للعرض فقط: مفيش دفع ولا توصيل حقيقي، والأوردرات محاكاة.
+        </p>
+      </section>
+
+      <div class="layout">
+        <section id="menu" class="menu-col" aria-labelledby="menu-heading">
+          <h2 id="menu-heading" data-i18n="menuHeading">القائمة</h2>
+          <p class="section-note" data-i18n="menuNote">
+            كل الأطباق نباتية. الأسعار بالجنيه المصري.
+          </p>
+          <div id="menu-grid" class="menu-grid"></div>
+          <noscript>
+            <p>القائمة بتتحمّل بالجافاسكريبت. فعّل الجافاسكريبت أو اتصل بينا: ٠٢ ٢٧٩٤ ٥٥١٠.</p>
+          </noscript>
+        </section>
+
+        <aside id="order" class="cart-col" aria-labelledby="cart-heading">
+          <div class="card cart">
+            <h2 id="cart-heading" data-i18n="cartHeading">طلبك</h2>
+            <p id="cart-empty" class="muted" data-i18n="cartEmpty">
+              السلة فاضية. ضيف حاجة من القائمة.
+            </p>
+            <ul id="cart-lines" class="cart-lines" aria-live="polite"></ul>
+            <dl class="totals" id="totals" hidden>
+              <div><dt data-i18n="subtotal">الإجمالي الفرعي</dt><dd id="total-sub">—</dd></div>
+              <div><dt data-i18n="deliveryFee">التوصيل</dt><dd id="total-delivery">—</dd></div>
+              <div class="grand"><dt data-i18n="total">الإجمالي</dt><dd id="total-grand">—</dd></div>
+            </dl>
+
+            <form id="order-form" class="order-form" novalidate>
+              <label for="f-name" data-i18n="fieldName">الاسم</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" />
+
+              <label for="f-phone" data-i18n="fieldPhone">الموبايل</label>
+              <input
+                id="f-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                maxlength="20"
+                placeholder="01xxxxxxxxx"
+              />
+
+              <label for="f-fulfillment" data-i18n="fieldFulfillment">استلام ولا توصيل؟</label>
+              <select id="f-fulfillment" name="fulfillment">
+                <option value="pickup" data-i18n="optPickup">استلام من الفرع</option>
+                <option value="delivery" data-i18n="optDelivery">توصيل</option>
+              </select>
+
+              <label for="f-address" id="l-address" data-i18n="fieldAddress" hidden>
+                العنوان
+              </label>
+              <input
+                id="f-address"
+                name="address"
+                type="text"
+                maxlength="300"
+                autocomplete="street-address"
+                hidden
+              />
+
+              <label for="f-time" data-i18n="fieldTime">ميعاد الطلب (اختياري)</label>
+              <input id="f-time" name="time" type="text" maxlength="20" placeholder="١٩:٣٠" />
+
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+              <button id="place-order" class="btn-primary" type="submit" data-i18n="placeOrder">
+                اطلب الأوردر (تجريبي)
+              </button>
+            </form>
+
+            <div id="receipt" class="receipt" hidden aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading" data-i18n="aboutHeading">عننا</h2>
+        <div id="facts" class="facts"></div>
+      </section>
+
+      <section id="neighbor" class="neighbor" aria-labelledby="neighbor-heading">
+        <h2 id="neighbor-heading" data-i18n="neighborHeading">حلويات بعد الأكل</h2>
+        <p data-i18n="neighborBody">
+          إحنا مش بنبيع حلويات. جنبنا «حلواني النيل» وعندهم كنافة وبسبوسة، ومساعدنا يقدر
+          يسأل مساعدهم إيه المتاح النهاردة ويقولك، وبعدها تكمّل الطلب من موقعهم.
+        </p>
+        <p>
+          <a id="neighbor-link" class="btn-ghost" href="http://localhost:8084/" rel="noopener"
+            >حلواني النيل</a
+          >
+        </p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" data-i18n="askHeading">اسأل كشري الحاج سيد</h2>
+        <p data-i18n="askBody">
+          اسأل عن المكونات والأسعار والمواعيد، أو خلّي المساعد يضيف للسلة ويعمل أوردر
+          تجريبي. وكمان يقدر يسأل مساعد «حلواني النيل» إيه الحلويات المتاحة.
+        </p>
+        <p class="assistant-note" data-i18n="askNote">
+          رسائلك وبيانات الصفحة بتروح لمزوّد الذكاء الاصطناعي اللي تختاره في الإعدادات
+          تحت. أي حاجة مش ممكن التراجع عنها بتتأكد قبل ما تحصل.
+        </p>
+        <p id="assistant-status" role="status">
+          بنجهّز المساعد… لو الرسالة دي فضلت ظاهرة، يبقى المساعد مش اتحمّل. تقدر تستخدم
+          الصفحة عادي.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div class="start-here" id="start-here">
+            <h3 data-i18n="startTitle">إزاي تشغّل المساعد في نص دقيقة</h3>
+            <ol>
+              <li data-i18n="startStep1">
+                افتح «إعدادات الموديل» تحت، واضغط «Connect with OpenRouter».
+              </li>
+              <li data-i18n="startStep2">
+                وافق على المفتاح في صفحة OpenRouter. المفتاح بيفضل في المتصفح بتاعك، والموقع
+                مش بيدفع حاجة.
+              </li>
+              <li data-i18n="startStep3">ارجع للصفحة واسأل: «إيه المكونات اللي في الكشري؟»</li>
+            </ol>
+            <button type="button" id="open-settings" data-i18n="startOpen">
+              افتح إعدادات الموديل
+            </button>
+            <p class="english-note" data-i18n="startEnglish">
+              لوحة إعدادات المساعد والشات جاية من الـ runtime وهي بالإنجليزي لحد دلوقتي.
+              الصفحة والأزرار والرسايل اللي انت بتشوفها هنا بالعربي.
+            </p>
+          </div>
+          <details class="assistant-settings" id="assistant-settings">
+            <summary data-i18n="settingsSummary">⚙ إعدادات الموديل</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p data-i18n="footLine">
+          كشري الحاج سيد · ١٢ شارع القصر العيني، السيدة زينب، القاهرة · ٠٢ ٢٧٩٤ ٥٥١٠
+        </p>
+        <p class="fine" data-i18n="footFine">
+          موقع تجريبي بيوضّح مواصفة الويب الوكيلي المفتوح (MVP Profile 0.3). البيانات
+          والمطعم خياليين.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

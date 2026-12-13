@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "koshary_en",
+      "front_man": "koshary_assistant",
+      "aliases": [
+        "koshary_en",
+        "koshary_assistant"
+      ],
+      "url": "koshary_en"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,17 @@
+Wasla (وصلة)
+Copyright 2026 Ali Mohamed
+
+This project includes the browser runtime from the agentify-website skill of the
+Open Agentic Web Challenge repository, by Cognizant AI Lab:
+
+  https://github.com/cognizant-ai-labs/agentic-web
+
+That runtime is copied unchanged into koshary/runtime and sweets/runtime, and it is
+licensed under the Apache License, Version 2.0. A copy of that licence is in
+runtime/LICENSE.txt inside each site.
+
+The agent networks are built with the same project's scripts/build_network.mjs, and the
+networks follow the Minimum Viable Specification for a Worldwide Agentic Web, MVP
+Profile 0.3.
+
+The fonts are IBM Plex Sans Arabic, by IBM, under the SIL Open Font License 1.1.

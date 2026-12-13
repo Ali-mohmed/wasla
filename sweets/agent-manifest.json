@@ -1,0 +1,78 @@
+{
+  "brand": "حلواني النيل",
+  "networks": [
+    {
+      "name": "sweets_ar",
+      "front_man": "sweets_assistant",
+      "hocon": "./sweets_ar.network.json",
+      "description": "اسأل إيه الحلويات المتاحة النهاردة وأسعارها ومسببات الحساسية والمواعيد وإزاي تطلب. المحل بياخد الطلبات بالتليفون.",
+      "tags": [
+        "agentified-website",
+        "arabic-first"
+      ],
+      "sample_queries": [
+        "إيه المتاح النهاردة عندكم؟",
+        "البقلاوة بكام الكيلو؟",
+        "الكنافة فيها مكسرات؟",
+        "بتوصلوا لحد فين؟",
+        "أقدر أدفع بالكارت؟",
+        "مواعيدكم إيه؟"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This shop calls no partner sites. It only answers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sweets_ar",
+    "front_man": "sweets_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7d3b2e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sweets_ar",
+        "front_man": "sweets_assistant",
+        "aliases": [
+          "sweets_ar",
+          "sweets_assistant"
+        ],
+        "url": "sweets_ar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state"
+    ]
+  }
+}

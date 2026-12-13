@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "koshary_ar"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حلواني النيل — حلويات النهاردة</title>
+    <meta
+      name="description"
+      content="حلواني النيل في السيدة زينب: كنافة وبسبوسة ورز بلبن. الموقع ده بيقول إيه المتاح النهاردة، ومساعده بيقدر يجاوب مساعد المطعم اللي جنبه."
+    />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">ن</span>
+          <span class="brand-text">
+            <strong data-i18n="brand">حلواني النيل</strong>
+            <small data-i18n="brandSub">السيدة زينب، القاهرة</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="التنقل">
+          <a href="#tonight" data-i18n="navTonight">النهاردة</a>
+          <a href="#about" data-i18n="navAbout">عننا</a>
+          <a href="#assistant" data-i18n="navAsk">اسأل</a>
+        </nav>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English">
+          <span aria-hidden="true">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow" data-i18n="heroEyebrow">من ١٩٦٢، نفس الفرن</p>
+        <h1 data-i18n="heroTitle">حلويات النهاردة، بأسعارها.</h1>
+        <p class="lede" data-i18n="heroLede">
+          بنقول هنا إيه المتاح فعلًا النهاردة، وإيه اللي خلص. الطلب بالتليفون أو من الفرع.
+        </p>
+        <p class="demo-note" role="note" data-i18n="demoNote">
+          موقع تجريبي للعرض: البيانات خيالية، ومفيش دفع ولا توصيل.
+        </p>
+      </section>
+
+      <section id="tonight" aria-labelledby="tonight-heading">
+        <h2 id="tonight-heading" data-i18n="tonightHeading">النهاردة في الفرن</h2>
+        <p class="section-note" data-i18n="tonightNote">الأسعار بالكيلو، بالجنيه المصري.</p>
+        <div id="sweets-grid" class="menu-grid"></div>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading" data-i18n="aboutHeading">عننا</h2>
+        <div id="facts" class="facts"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" data-i18n="askHeading">اسأل حلواني النيل</h2>
+        <p data-i18n="askBody">
+          اسأل عن المتاح النهاردة والأسعار ومسببات الحساسية والمواعيد. ومساعد المطعم اللي
+          جنبنا يقدر يسأل مساعدنا لوحده، لما الزائر يوافق.
+        </p>
+        <p class="assistant-note" data-i18n="askNote">
+          رسائلك وبيانات الصفحة بتروح لمزوّد الذكاء الاصطناعي اللي تختاره في الإعدادات تحت.
+        </p>
+        <p id="assistant-status" role="status">
+          بنجهّز المساعد… لو الرسالة دي فضلت ظاهرة، يبقى المساعد مش اتحمّل. تقدر تستخدم
+          الصفحة عادي.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+          </div>
+          <details class="assistant-settings" id="assistant-settings">
+            <summary data-i18n="settingsSummary">⚙ إعدادات الموديل</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p data-i18n="footLine">حلواني النيل · ١٤ شارع القصر العيني، السيدة زينب، القاهرة · ٠٢ ٢٧٩٤ ٥٥٢٢</p>
+        <p class="fine" data-i18n="footFine">
+          موقع تجريبي بيوضّح مواصفة الويب الوكيلي المفتوح (MVP Profile 0.3). المحل والبيانات خياليين.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

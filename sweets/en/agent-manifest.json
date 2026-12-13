@@ -1,0 +1,78 @@
+{
+  "brand": "Nile Sweets",
+  "networks": [
+    {
+      "name": "sweets_en",
+      "front_man": "sweets_assistant",
+      "hocon": "./sweets_en.network.json",
+      "description": "Ask which sweets are available today, their prices, allergens and opening hours, and how to order. The shop takes orders by phone.",
+      "tags": [
+        "agentified-website",
+        "english-publication"
+      ],
+      "sample_queries": [
+        "What do you have today?",
+        "How much is a kilo of baklava?",
+        "Does the konafa have nuts?",
+        "Where do you deliver to?",
+        "Can I pay by card?",
+        "What are your opening hours?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This shop calls no partner sites. It only answers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sweets_en",
+    "front_man": "sweets_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7d3b2e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sweets_en",
+        "front_man": "sweets_assistant",
+        "aliases": [
+          "sweets_en",
+          "sweets_assistant"
+        ],
+        "url": "sweets_en"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state"
+    ]
+  }
+}
