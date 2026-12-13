@@ -78,3 +78,7 @@ anywhere, and no model key belongs to the project.
 - The same site in English: https://wasla-koshary.vercel.app/?lang=en
 - Nile Sweets, the partner site: https://wasla-sweets.vercel.app/
 - Source, README and the kit: https://github.com/Ali-mohmed/wasla
+- Demonstration video: to be added. The rules require it uploaded to and publicly visible on
+  YouTube, with the link on the submission form, so a direct file link will not do. The cut
+  file is `wasla-demo.mp4` (68 seconds, English captions, no narration) and the same file is
+  served on the site at https://wasla-koshary.vercel.app/assets/demo.mp4 until it is uploaded.
