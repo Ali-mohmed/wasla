@@ -276,10 +276,13 @@ const server = http.createServer(async (request, response) => {
     return;
   }
   if (request.method === "OPTIONS") {
+    // A public https page calling a loopback router needs this, or Chrome blocks it as a
+    // private network request. Only the development router needs it.
     response.writeHead(204, {
       "access-control-allow-origin": "*",
       "access-control-allow-headers": "*",
       "access-control-allow-methods": "POST, GET, OPTIONS",
+      "access-control-allow-private-network": "true",
     });
     response.end();
     return;
@@ -289,6 +292,7 @@ const server = http.createServer(async (request, response) => {
     const decision = decide(body);
     log.push({ at: new Date().toISOString(), tools: toolNames(body), decision });
     response.setHeader("access-control-allow-origin", "*");
+    response.setHeader("access-control-allow-private-network", "true");
     stream(response, decision.toolCall ? { toolCall: decision.toolCall } : { content: decision.content });
     return;
   }
