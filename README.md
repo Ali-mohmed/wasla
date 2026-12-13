@@ -118,6 +118,10 @@ one language quietly becomes a different product.
   `google/gemma-4-31b-it:free` because the site cannot pay for inference and a judge should
   not have to either. A free model is likelier to fumble a tool call than a paid one. The
   fix is the model name in the manifest, not the code.
+- **The demo video on the page is a recording.** The assistant area opens with a labelled
+  recording of the real flow, cut from the scripted router, with English captions and no
+  narration. It is a recording, not a live assistant: the live one needs the visitor's own
+  key, and the label above it says exactly that.
 - **The shops are fictional.** No real business, address or phone number is represented.
   Both pages say so, in both languages.
 - **The order is a simulation.** Nothing is paid, cooked or delivered, and the receipt says
@@ -235,6 +239,10 @@ under the SIL Open Font License.
 - **الموديل الافتراضي مجاني.** `google/gemma-4-31b-it:free`، لأن الموقع مش بيدفع والزائر
   مش المفروض يدفع. الموديل المجاني أسهل إنه يغلط في استدعاء أداة. الحل هو اسم الموديل في
   المانيفست، مش الكود.
+- **الفيديو اللي على الصفحة تسجيل.** منطقة المساعد بتبدأ بتسجيل مكتوب عليه إنه تسجيل
+  للشغل الحقيقي، متقطّع من الراوتر المكتوب في `dev/`، بتعليقات إنجليزي على الشاشة ومفيش
+  صوت. ده تسجيل مش مساعد شغال: المساعد الحقيقي محتاج مفتاح الزائر، واللي مكتوب فوقه
+  بيقول كده بالنص.
 - **المحلات متخيلة.** مفيش محل أو عنوان أو تليفون حقيقي. والصفحتين بيقولوا كده بالعربي
   والإنجليزي.
 - **الأوردر محاكاة.** مفيش دفع ولا أكل ولا توصيل، والإيصال بيقول كده.

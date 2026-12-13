@@ -49,6 +49,19 @@ export const STRINGS = {
     ar: "رسائلك وبيانات الصفحة بتروح لمزوّد الذكاء الاصطناعي اللي تختاره في الإعدادات تحت. أي حاجة مش ممكن التراجع عنها بتتأكد قبل ما تحصل.",
     en: "Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.",
   },
+  recTitle: { ar: "شوف الشغل الأول", en: "See it working first" },
+  recBody: {
+    ar: "الفيديو ده تسجيل للشغل الحقيقي على الموقع ده: السؤال، السلة، تأكيد الأوردر، وسؤال محل الحلويات اللي جنبنا. المساعد الحقيقي محتاج مفتاح موديل بتاعك؛ إحنا مش بنحط مفتاحنا في الصفحة.",
+    en: "This video is a recording of the real flow on this site: the question, the cart, the order confirmation, and the sweets shop next door answering. The live assistant needs your own model key; we do not put ours on the page.",
+  },
+  recNote: {
+    ar: "مفيش صوت في الفيديو؛ التعليقات مكتوبة بالإنجليزي على الشاشة.",
+    en: "No sound. The captions are written on screen, in English.",
+  },
+  recFallback: {
+    ar: "المتصفح مش قادر يشغّل الفيديو.",
+    en: "Your browser cannot play this video.",
+  },
   settingsSummary: { ar: "⚙ إعدادات الموديل", en: "⚙ AI model settings" },
   startTitle: { ar: "إزاي تشغّل المساعد في نص دقيقة", en: "Start the assistant in half a minute" },
   startStep1: {

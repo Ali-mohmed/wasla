@@ -158,6 +158,22 @@
           بنجهّز المساعد… لو الرسالة دي فضلت ظاهرة، يبقى المساعد مش اتحمّل. تقدر تستخدم
           الصفحة عادي.
         </p>
+        <div class="demo-recording" id="demo-recording">
+          <h3 data-i18n="recTitle">شوف الشغل الأول</h3>
+          <p data-i18n="recBody">
+            الفيديو ده تسجيل للشغل الحقيقي على الموقع ده: السؤال، السلة، تأكيد الأوردر،
+            وسؤال محل الحلويات اللي جنبنا. المساعد الحقيقي محتاج مفتاح موديل بتاعك؛ إحنا
+            مش بنحط مفتاحنا في الصفحة.
+          </p>
+          <video controls preload="none" playsinline width="1280" height="720"
+            poster="assets/demo-poster.png">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            <span data-i18n="recFallback">المتصفح مش قادر يشغّل الفيديو.</span>
+          </video>
+          <p class="rec-note" data-i18n="recNote">
+            مفيش صوت في الفيديو؛ التعليقات مكتوبة بالإنجليزي على الشاشة.
+          </p>
+        </div>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-tools">

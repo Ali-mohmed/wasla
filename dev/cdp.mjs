@@ -83,12 +83,17 @@ export class Browser {
     this.events = [];
     this.consoleErrors = [];
     this.sessionId = null;
+    // Handlers for protocol events, keyed by method name.
+    this.handlers = new Map();
     socket.addEventListener("message", (event) => this.receive(event.data));
   }
 
   /** Route a protocol message to its caller, or keep it as an event. */
   receive(raw) {
     const message = JSON.parse(raw);
+    if (message.method && this.handlers.has(message.method)) {
+      this.handlers.get(message.method)(message.params);
+    }
     if (message.id && this.pending.has(message.id)) {
       const { resolve, reject } = this.pending.get(message.id);
       this.pending.delete(message.id);
@@ -106,6 +111,16 @@ export class Browser {
       this.consoleErrors.push(message.params.args.map((arg) => arg.value ?? arg.description ?? "").join(" "));
     }
     this.events.push(message);
+  }
+
+  /**
+   * Subscribe to a protocol event.
+   *
+   * @param {string} method The CDP method name, such as "Page.screencastFrame".
+   * @param {Function} handler Called with the event params.
+   */
+  on(method, handler) {
+    this.handlers.set(method, handler);
   }
 
   /** Send one protocol command. */
