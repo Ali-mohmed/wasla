@@ -120,6 +120,9 @@ try {
   }
   await fs.writeFile(`${outDir}/beats.json`, JSON.stringify(written, null, 2));
 } finally {
+  if (browser.consoleErrors.length) {
+    console.log("console errors:", JSON.stringify(browser.consoleErrors.slice(0, 10), null, 2));
+  }
   await browser.close();
   mock.kill("SIGKILL");
 }

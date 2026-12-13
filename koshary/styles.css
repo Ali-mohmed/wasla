@@ -903,3 +903,11 @@ html[dir="ltr"] .assistant-review {
   font-size: 0.82rem;
   color: var(--ink-faint);
 }
+
+/* The disclosure that sits with the order button, not only in the footer. */
+.order-demo-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}

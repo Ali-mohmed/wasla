@@ -32,6 +32,10 @@ export const STRINGS = {
   optDelivery: { ar: "توصيل", en: "Delivery" },
   fieldAddress: { ar: "العنوان", en: "Address" },
   fieldTime: { ar: "ميعاد الطلب (اختياري)", en: "Order time (optional)" },
+  orderDemoNote: {
+    ar: "الزر ده بيحاكي الأوردر: مفيش دفع ولا توصيل حقيقي، ومفيش أي بيانات بتتبعت من الصفحة دي لأي مكان.",
+    en: "This button simulates the order: nothing is paid or delivered, and nothing you type is sent anywhere from this page.",
+  },
   placeOrder: { ar: "اطلب الأوردر (تجريبي)", en: "Place the demo order" },
   aboutHeading: { ar: "عننا", en: "About us" },
   neighborHeading: { ar: "حلويات بعد الأكل", en: "Something sweet after" },
