@@ -58,6 +58,7 @@ export const CHROME_AR = new Map([
   ["Manage this key on Otari", "إدارة المفتاح على Otari"],
   ["Website actions", "إجراءات الموقع"],
   ["or", "أو"],
+  ["Agent graph & origins", "شبكة الوكلاء ومصادرها"],
   ["Connected", "متصلة"],
 ]);
 
