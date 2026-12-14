@@ -82,3 +82,26 @@ with English subtitles.
    email notifications. The rules forbid third-party marks in the video, and a visible
    personal account is worse than a missing frame.
 5. Keep the file under two minutes. If it runs long, cut the close, not the consent card.
+
+## The narration, for Ali to read
+
+The rules ask for the entrant explaining the project, and say it must not be AI generated, so
+this is written to be read aloud by him, not by a voice model. Egyptian Arabic, about eighty
+words, thirty-five to forty seconds at an unhurried pace.
+
+> بنيت وصلة عشان المواقع العربية تقدر تشتغل مع وكلاء الذكاء الاصطناعي زي المواقع الإنجليزية.
+>
+> ده محل كشري، وجنبه محل حلويات على موقع تاني. الاتنين بينشروا نفس شبكة الوكلاء مرتين،
+> عربي وإنجليزي، وزرار EN بيغيّر اللي المتصفح بيشغّله.
+>
+> الفرق عن أي محل عادي: موديلك انت اللي بيستخدم الصفحة. يسأل عن المكونات، يضيف للسلة،
+> ويطلب بعد ما تأكد انت.
+>
+> أهم لحظة عندي: السلة. الموديل مجابش سعر من عنده، سأل الصفحة، والصفحة ردّت بأسعارها.
+>
+> الكود مفتوح، والصفحة شغالة من غير مفتاح. والمحل خيالي والأوردر محاكاة.
+
+Against the picture: the first line over the title card, the second over the Arabic page and
+the language switch, the third over the assistant answering and the confirmation card, the
+fourth over the cart and the order number, the last over the closing card, after a beat on
+the receipt.
