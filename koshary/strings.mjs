@@ -53,6 +53,10 @@ export const STRINGS = {
     ar: "رسائلك وبيانات الصفحة بتروح لمزوّد الذكاء الاصطناعي اللي تختاره في الإعدادات تحت. أي حاجة مش ممكن التراجع عنها بتتأكد قبل ما تحصل.",
     en: "Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.",
   },
+  demoBadge: {
+    ar: "وضع العرض: المساعد هنا شغال بموديل مكتوب جوه الموقع، مش ذكاء اصطناعي حقيقي. عشان تستخدم موديل حقيقي، ضيف مفتاحك من «إعدادات الموديل».",
+    en: "Demo mode: the assistant here runs on a scripted model served by this site, not a real AI. To use a real model, add your own key in AI model settings.",
+  },
   recTitle: { ar: "شوف الشغل الأول", en: "See it working first" },
   recBody: {
     ar: "الفيديو ده تسجيل للشغل الحقيقي على الموقع ده: السؤال، السلة، تأكيد الأوردر، وسؤال محل الحلويات اللي جنبنا. المساعد الحقيقي محتاج مفتاح موديل بتاعك؛ إحنا مش بنحط مفتاحنا في الصفحة.",

@@ -110,6 +110,12 @@ one language quietly becomes a different product.
   panel and an Arabic heading above the consent card, and leaves the English visible rather
   than hiding it. Translating the runtime properly means forking it, and the project's own
   skill says not to.
+- **The assistant answers from a scripted model until you add your own key.** With no key
+  saved, the page runs `/api/v1` on the site itself, which is the scripted model in
+  `kit/demo-model.mjs`: it reads the conversation and picks the tool calls a model would,
+  so the cart, the confirmation dialog and the partner call all really run, but no AI is
+  behind it. The page says so above the assistant. Add a key in the settings and your own
+  model takes over.
 - **No model has run this yet.** Every conversation in this repository was produced with
   the scripted router in `dev/`, which proves the plumbing (tool calls, the dialog, the
   consent card, the cross-origin call) but not a particular model's willingness to call
@@ -232,6 +238,11 @@ under the SIL Open Font License.
   عربي «إزاي تشغّل المساعد في نص دقيقة» فوق اللوحة، وعنوان عربي فوق كارت الموافقة، وبيسيب
   الإنجليزي ظاهر بدل ما يخفيه. ترجمة الـ runtime بجد معناها تفريعه، وسكيل المشروع نفسه
   بيقول متعملش كده.
+- **المساعد بيجاوب من موديل مكتوب لحد ما تضيف مفتاحك.** من غير مفتاح، الصفحة بتشغّل
+  `/api/v1` على الموقع نفسه، وده الموديل المكتوب في `kit/demo-model.mjs`: بيقرا المحادثة
+  ويختار استدعاءات الأدوات زي ما موديل بيعمل، فالسلة وديالوج التأكيد والاستدعاء للمحل
+  التاني بيشتغلوا فعلاً، بس مفيش ذكاء اصطناعي وراهم. والصفحة بتقول كده فوق المساعد. ضيف
+  مفتاح من الإعدادات وموديلك هيشتغل مكانه.
 - **مفيش موديل حقيقي شغّل المشروع ده لسه.** كل المحادثات في المستودع اتعملت بالراوتر
   المكتوب في `dev/`، وده بيثبت التوصيلات (استدعاء الأدوات، الديالوج، كارت الموافقة،
   الاستدعاء بين الأوريجينز) لكنه مش بيثبت إن موديل معين هينادي الأدوات. أول موديل حقيقي

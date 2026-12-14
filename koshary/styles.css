@@ -911,3 +911,18 @@ html[dir="ltr"] .assistant-review {
   line-height: 1.5;
   color: var(--ink-faint);
 }
+
+/* The demo-mode label, above the assistant and impossible to miss. */
+.demo-badge {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 1px solid #d9a441;
+  border-radius: var(--radius);
+  background: #fdf3dc;
+  color: #6b4a08;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.demo-badge[hidden] {
+  display: none;
+}
