@@ -53,6 +53,29 @@ try {
   await browser.evaluate(`document.querySelector("#ns-msgs")?.scrollIntoView({ block: "center" })`);
   await pause(500);
   await browser.screenshot(`${prefix}-demo.png`);
+  await browser.evaluate(`(() => {
+    const input = document.querySelector("#ns-input");
+    input.focus();
+    input.value = "ضيف كشري وسط للسلة";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    document.querySelector("#ns-send").click();
+    return true;
+  })()`);
+  await browser.waitFor(
+    `(() => {
+      const send = document.querySelector("#ns-send");
+      const busy = document.querySelector("#agent-app .ns-turn-status");
+      return (!send || !send.disabled) && !busy;
+    })()`,
+    { timeoutMs: 40000 },
+  );
+  await pause(1500);
+  const cart = await browser.evaluate(`(() => {
+    const texts = [...document.querySelectorAll("#ns-msgs > *")].map((n) => n.innerText.replace(/\\s+/g, " ").trim());
+    const receipt = document.querySelector("#cart")?.innerText || "";
+    return { last: texts[texts.length - 1] || "", cart: receipt.replace(/\\s+/g, " ").slice(0, 200) };
+  })()`);
+  console.log("cart", JSON.stringify(cart, null, 2));
   await browser.evaluate(`document.querySelector("#agent-app")?.scrollIntoView({ block: "start" })`);
   await pause(600);
   await browser.screenshot(`${prefix}-panel.png`);

@@ -27,6 +27,19 @@ function lastUserText(messages) {
   return typeof user.content === "string" ? user.content : JSON.stringify(user.content);
 }
 
+/** The dish the visitor named, from the ids the page published, or null. */
+function pickDish(menu, text) {
+  const folded = text.replace(/[أإآ]/g, "ا");
+  return (
+    menu.find((item) => item.name && folded.includes(String(item.name).replace(/[أإآ]/g, "ا"))) ||
+    menu.find((item) => {
+      const tail = String(item.id || "").split("_").pop();
+      return tail && folded.includes(tail);
+    }) ||
+    null
+  );
+}
+
 /** The first tool whose name ends with one of these. */
 function findTool(names, ...suffixes) {
   for (const suffix of suffixes) {
@@ -126,6 +139,14 @@ export function decide(body) {
     const state = (resultJson(lastRead) || {}).result || {};
     const cart = state.cart || {};
     const version = cart.version ?? 0;
+    // An add request adds the dish the visitor named, using the id the page published.
+    if (wantsAdd && findTool(names, "add_to_cart") && Array.isArray(state.menu) && state.menu.length) {
+      const dish = pickDish(state.menu, text);
+      if (dish) {
+        const quantity = Number((text.match(/\d+/) || ["1"])[0]) || 1;
+        return { toolCall: { name: findTool(names, "add_to_cart"), arguments: { id: dish.id, quantity } } };
+      }
+    }
     if (wantsOrder && !wantsAdd && cart.lines && cart.lines.length && findTool(names, "place_demo_order")) {
       const phone = (text.match(/01\d{9}/) || ["01012345678"])[0];
       const nameMatch = text.match(/(?:اسمي|my name is)\s*([^\s،,.]+)/i);
@@ -180,17 +201,28 @@ export function decide(body) {
     };
   }
 
-  // Adding to the cart, in one step, with an id the site published.
+  // Adding to the cart: choose from the dish ids the page itself published. The model
+  // never carries its own copy of the menu, so a menu change cannot leave it asking for a
+  // dish that no longer exists.
   if (wantsAdd && findTool(names, "add_to_cart")) {
-    const id = /صغير|small/i.test(text)
-      ? "koshary_small"
-      : /كبير|large/i.test(text)
-        ? "koshary_large"
-        : /شوربة|soup/i.test(text)
-          ? "lentil_soup"
-          : "koshary_medium";
-    const quantity = Number((text.match(/\d+/) || ["1"])[0]) || 1;
-    return { toolCall: { name: findTool(names, "add_to_cart"), arguments: { id, quantity } } };
+    const read = [...results].reverse().find((result) => result.name === readTool);
+    const state = read ? (resultJson(read) || {}).result || {} : null;
+    const menu = Array.isArray(state?.menu) ? state.menu : [];
+    if (menu.length) {
+      const dish = pickDish(menu, text);
+      if (!dish) {
+        const list = menu.map((item) => `${item.name} ${item.priceLabel}`).join(arabic ? "، " : ", ");
+        return {
+          content: arabic ? `أنهي طبق تحب تضيفه؟ القائمة فيها ${list}.` : `Which dish should I add? The menu has ${list}.`,
+        };
+      }
+      const quantity = Number((text.match(/\d+/) || ["1"])[0]) || 1;
+      return { toolCall: { name: findTool(names, "add_to_cart"), arguments: { id: dish.id, quantity } } };
+    }
+    // Nothing read yet: read the page, so the next step can choose from real ids.
+    if (readTool) {
+      return { toolCall: { name: readTool, arguments: {} } };
+    }
   }
 
   // Everything else starts with the read the instructions ask for.
