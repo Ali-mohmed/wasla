@@ -28,7 +28,7 @@
     profiles: [
       {
         id: DEMO_ID,
-        name: "Scripted demo (no key needed)",
+        name: "عرض بموديل مكتوب (من غير مفتاح)",
         key: "wasla-scripted-demo-key",
         model: "demo-scripted",
         router: new URL("api/v1", document.baseURI).href,

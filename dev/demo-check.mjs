@@ -53,10 +53,13 @@ try {
   await browser.evaluate(`document.querySelector("#ns-msgs")?.scrollIntoView({ block: "center" })`);
   await pause(500);
   await browser.screenshot(`${prefix}-demo.png`);
+  await browser.evaluate(`document.querySelector("#agent-app")?.scrollIntoView({ block: "start" })`);
+  await pause(600);
+  await browser.screenshot(`${prefix}-panel.png`);
   if (browser.consoleErrors.length) {
     console.log("console errors:", JSON.stringify(browser.consoleErrors.slice(0, 6), null, 2));
   }
-  console.log("shot", `${prefix}-demo.png`);
+  console.log("shot", `${prefix}-demo.png`, `${prefix}-panel.png`);
 } finally {
   await browser.close();
 }

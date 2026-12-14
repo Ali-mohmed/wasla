@@ -15,6 +15,7 @@ import { App } from "./script.js";
 import { ChatFollow } from "./chat-follow.js";
 import { applyLanguage, currentLang, rememberLanguage, toggleLanguage } from "./kit/i18n.mjs";
 import { localizeConsentCards } from "./kit/consent-ar.mjs";
+import { localizeChrome } from "./kit/chrome-ar.mjs";
 import { META, STRINGS } from "./strings.mjs";
 
 /** The words the site itself says around the assistant, in both languages. */
@@ -87,6 +88,11 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       ChatFollow.start(document.querySelector("#agent-app"));
       localizeConsentCards(document.querySelector("#agent-app"));
+      if (lang === "ar") {
+        // The runtime's own chrome is English literals; on the Arabic publication the page
+        // translates the fixed ones as it draws them. See kit/chrome-ar.mjs.
+        localizeChrome(document.querySelector("#agent-app"));
+      }
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey ? WORDS.status.needKey[lang] : WORDS.status.ready[lang];
       if (!needsKey) {

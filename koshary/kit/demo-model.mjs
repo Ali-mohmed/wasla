@@ -167,11 +167,16 @@ export function decide(body) {
           : `Today we have: ${list}. ${gone ? `${gone} has run out.` : ""} Order by phone on ${state.facts?.phone || ""}.`,
       };
     }
-    const menu = (state.menu || []).slice(0, 3).map((dish) => `${dish.name} ${dish.priceLabel}`).join(arabic ? "، " : ", ");
+    const dishes = state.menu || [];
+    const menu = dishes.slice(0, 3).map((dish) => `${dish.name} ${dish.priceLabel}`).join(arabic ? "، " : ", ");
+    // Everything named here comes from the page's own data, so a menu change cannot leave
+    // this answer quoting prices or dishes that no longer exist.
+    const rest = dishes.slice(3).map((dish) => dish.name).join(arabic ? "، " : ", ");
+    const more = rest ? (arabic ? ` وفيه كمان ${rest}.` : ` There is also ${rest}.`) : "";
     return {
       content: arabic
-        ? `القائمة فيها ${menu}. فيه كمان شوربة عدس ورز بلبن وكركديه. تحب أضيف حاجة للسلة؟`
-        : `The menu has ${menu}, plus lentil soup, rice pudding and hibiscus. Shall I add something to your cart?`,
+        ? `القائمة فيها ${menu}.${more} تحب أضيف حاجة للسلة؟`
+        : `The menu has ${menu}.${more} Shall I add something to your cart?`,
     };
   }
 

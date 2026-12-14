@@ -104,12 +104,15 @@ one language quietly becomes a different product.
 
 ## Honest limits
 
-- **The runtime's own chrome is English.** The settings panel, the chat placeholder, the
-  Send button and the consent card's three buttons come from `runtime/ui.js`, which has no
-  message catalogue. This site adds an Arabic "start in half a minute" card above the
-  panel and an Arabic heading above the consent card, and leaves the English visible rather
-  than hiding it. Translating the runtime properly means forking it, and the project's own
-  skill says not to.
+- **The runtime's own chrome is English, and the page translates it from the outside.** The
+  settings panel, the chat placeholder, the Send button and the consent card's buttons are
+  English literals in `runtime/ui.js`, which has no message catalogue. `kit/chrome-ar.mjs`
+  translates the fixed strings in the page after the runtime draws them, and
+  `kit/consent-ar.mjs` adds an Arabic heading over the consent card. The map is exact-match,
+  so a string a runtime update adds shows up in English rather than as a wrong translation,
+  and the consent card's three buttons stay English on purpose because the Arabic heading
+  explains them by name. The right fix is a message catalogue in the runtime, which the
+  project's own skill says not to fork in.
 - **The assistant answers from a scripted model until you add your own key.** With no key
   saved, the page runs `/api/v1` on the site itself, which is the scripted model in
   `kit/demo-model.mjs`: it reads the conversation and picks the tool calls a model would,
@@ -233,11 +236,13 @@ under the SIL Open Font License.
 
 ## حدود أمينة
 
-- **واجهة الـ runtime نفسها إنجليزي.** لوحة الإعدادات، وبليس هولدر الشات، وزرار Send،
-  وأزرار كارت الموافقة، كلها من `runtime/ui.js` اللي ملهاش كتالوج رسايل. الموقع بيضيف كارت
-  عربي «إزاي تشغّل المساعد في نص دقيقة» فوق اللوحة، وعنوان عربي فوق كارت الموافقة، وبيسيب
-  الإنجليزي ظاهر بدل ما يخفيه. ترجمة الـ runtime بجد معناها تفريعه، وسكيل المشروع نفسه
-  بيقول متعملش كده.
+- **واجهة الـ runtime نفسها إنجليزي، والصفحة بتترجمها من بره.** لوحة الإعدادات، وبليس
+  هولدر الشات، وزرار Send، وأزرار كارت الموافقة، كلها نصوص إنجليزي جوّه `runtime/ui.js`
+  اللي ملهاش كتالوج رسايل. `kit/chrome-ar.mjs` بيترجم النصوص الثابتة في الصفحة بعد ما
+  الـ runtime يرسمها، و`kit/consent-ar.mjs` بيضيف عنوان عربي فوق كارت الموافقة. المطابقة
+  حرفية، فأي نص جديد ييجي مع تحديث للـ runtime هيظهر بالإنجليزي بدل ما يترجم غلط، وأزرار
+  كارت الموافقة التلاتة سايبينها إنجليزي بقصد لأن العنوان العربي بيشرحهم بالاسم. الحل الصح
+  كتالوج رسايل جوه الـ runtime، وسكيل المشروع بيقول متفرعوش.
 - **المساعد بيجاوب من موديل مكتوب لحد ما تضيف مفتاحك.** من غير مفتاح، الصفحة بتشغّل
   `/api/v1` على الموقع نفسه، وده الموديل المكتوب في `kit/demo-model.mjs`: بيقرا المحادثة
   ويختار استدعاءات الأدوات زي ما موديل بيعمل، فالسلة وديالوج التأكيد والاستدعاء للمحل
