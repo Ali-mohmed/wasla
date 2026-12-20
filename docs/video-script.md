@@ -105,3 +105,44 @@ Against the picture: the first line over the title card, the second over the Ara
 the language switch, the third over the assistant answering and the confirmation card, the
 fourth over the cart and the order number, the last over the closing card, after a beat on
 the receipt.
+
+## The spoken script, for Ali's own voice
+
+The rules ask for the entrant explaining the project, not AI generated, so this is written to
+be read aloud by him. Egyptian Arabic, 188 words, about 78 seconds at a normal pace.
+
+> أنا علي، وده وصلة.
+>
+> وصلة مكتبة صغيرة، بتخلي أي موقع عربي يشتغل مع الـ agents زي أي موقع إنجليزي.
+>
+> المشكلة إن الـ agentic web كله مكتوب بالإنجليزي. الموقع العربي لو عايز يدخل، لازم يترجم كل
+> حاجة، والـ model بيغلط في الأرقام العربية وفي الوقت.
+>
+> وصلة بتنشر نفس الـ graph مرتين، عربي وإنجليزي، والـ runtime بيشغّل النسخة اللي الصفحة
+> تختارها.
+>
+> ده موقع كشري، عربي، والأصناف والأسعار جوه الصفحة نفسها.
+>
+> هسأله: إيه المكونات اللي في الكشري؟
+>
+> هو مش بيجاوب من دماغه. بينادي أداة على الصفحة، والصفحة هي اللي بترد.
+>
+> دلوقتي: ضيف كشري وسط للسلة. بيقرا المنيو، بياخد الـ id من الصفحة، والسلة بتتغير،
+> والإجمالي بيتحسب من أسعار الصفحة.
+>
+> هطلب أوردر. بيطلع كارت تأكيد بالعربي: الأصناف، الإجمالي، والاستلام. أوافق، ورقم الأوردر
+> بيظهر على الصفحة.
+>
+> بعد كده بيسأل محل الحلويات اللي جنبه، وهو موقع تاني خالص. الصفحة بتسألني أسمحله، بوافق،
+> وبيفتحلي موقعهم بأسعار النهاردة.
+>
+> دلوقتي بضغط EN. نفس الـ graph، بس النسخة الإنجليزية، والمساعد بيرد بالإنجليزي من نفس
+> الأدوات.
+>
+> الموقع ده demo، والطلب محاكاة، ومفيش فلوس بتتدفع. بس اللي حقيقي إن موقع عربي بقى يقدر
+> يتكلم مع agent.
+
+Beats: 0:00 top of the Arabic page, 0:10 the menu and prices, 0:22 the assistant and the
+question, 0:35 adding to the cart, 0:46 the confirmation card and the order number, 0:56 the
+sweets question and the consent card (the shop opens in its own window), 1:08 the EN toggle and
+the English answer, 1:18 the closing line back on the Arabic page.
